@@ -15,4 +15,8 @@ create a simple html table wrapped inside a container i.e., div like below
        </table>
     </div>
 
+in the script block, initialize the plugin like below
+
+    $('#example')
+
 
