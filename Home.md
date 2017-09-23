@@ -17,6 +17,39 @@ create a simple html table wrapped inside a container i.e., div like below
 
 in the script block, initialize the plugin like below
 
-    $('#example')
+    $('#example').dataGrid({
+        left: 2,
+        right: 2,
+        head: true,
+        containerId: 'tablecontainer',
+        containerHeight: '100px'
+    });
 
+## Options
+
+Datagrid supports following options:
+
+| Option | Type | Default Value | Comments |
+|---|---|---|---|
+| head | boolean | true | made the table header as fixed |
+| left | integer | 0 | Make left columns as fixed |
+| right | integer | 0 | Make right columns as fixed |
+| containerId | string | '' | id attribute of the table container. Don't append '#'. the plugin appends it automatically |
+| containerHeight | string | '50vh' | defines the scrollable height of table. Accepts all types of style types like px, vh, %, calc(100% - 10px) |
+| containerWidth | string | '100vw' | defines the scrollable width of table. Accepts all types of style types like px, vh, %, calc(100% - 10px) |
+
+
+## Methods
+
+The syntax for calling the dataGrid methods is:
+    $('#example').dataGrid('method-name');
+Datagrid plugin provides two methods.
+
+### Refresh
+
+Datagrid plugin simply adds the styles to the table and table container. Hance, as datagrid doesn't change the DOM, we can add/delete any 'TD' from the table. But whenever we add/delete a table column, we need to call the 'refresh' method of dataGrid to adjust the styles of the table. To call this method `$('#example').dataGrid('refresh')`
+
+### Delete
+
+Datagrid provides users to reset the entire styles which were added when binding the plugin to table. In order to do this, call destroy method like `$('#example').dataGrid('destroy')`
 
