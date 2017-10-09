@@ -53,3 +53,6 @@ Datagrid plugin simply adds the styles to the table and table container. Hance, 
 
 Datagrid provides users to reset the entire styles which were added when binding the plugin to table. In order to do this, call destroy method like `$('#example').dataGrid('destroy')`
 
+## Case Studies
+
+In order to add a new column or new row when fixed columns are used, destroy the datagrid first and append the column or row to the actual table and rebind the datagrid. 
