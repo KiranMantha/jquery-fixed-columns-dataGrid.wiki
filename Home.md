@@ -55,4 +55,8 @@ Datagrid provides users to reset the entire styles which were added when binding
 
 ## Case Studies
 
-In order to add a new column or new row when fixed columns are used, destroy the datagrid first and append the column or row to the actual table and rebind the datagrid. 
+1. In order to add a new column or new row when fixed columns are used, destroy the datagrid first and append the 
+   column or row to the actual table and rebind the datagrid.
+
+2. When the grid width is dynamic with horizontal scroll, first calculate the actual table width as:`$(your-actual-
+   table).css({'width': in-px, 'max-width': in-px})` and destroy the datagrid and rebind the datagrid
