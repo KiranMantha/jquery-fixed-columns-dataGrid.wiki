@@ -47,7 +47,9 @@ Datagrid plugin provides two methods.
 
 ### Refresh
 
-Datagrid plugin simply adds the styles to the table and table container. Hance, as datagrid doesn't change the DOM, we can add/delete any 'TD' from the table. But whenever we add/delete a table column, we need to call the 'refresh' method of dataGrid to adjust the styles of the table. To call this method `$('#example').dataGrid('refresh')`
+Datagrid plugin simply adds the styles to the table and table container. Hence, as datagrid doesn't change the DOM, we can add any 'TR' to the table. But whenever we add a table row, we need to call the 'refresh' method of dataGrid to adjust the styles of the table. To call this method `$('#example').dataGrid('refresh')`
+
+The dataGrid will automatically remove the row from the fixed section when the original table row is removed. Hence no need to call `$('#example').dataGrid('refresh')` method.
 
 ### Delete
 
@@ -55,8 +57,10 @@ Datagrid provides users to reset the entire styles which were added when binding
 
 ## Case Studies
 
-1. In order to add a new column or new row when fixed columns are used, destroy the datagrid first and append the 
-   column or row to the actual table and rebind the datagrid.
+1. In order to add new row when fixed columns are used, 
+   * If there are no rows in the original table, add the row to the original table and bind the datagrid to the table.
+   * If there are any rows in the original table, add the row to the original table and call 
+      `$('#example').dataGrid('refresh')` method.
 
 2. When the grid width is dynamic with horizontal scroll, first calculate the actual table width as:`$(your-actual-
    table).css({'width': in-px, 'max-width': in-px})` and destroy the datagrid and rebind the datagrid
