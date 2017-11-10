@@ -22,7 +22,13 @@ in the script block, initialize the plugin like below
         right: 2,
         head: true,
         containerId: 'tablecontainer',
-        containerHeight: '100px'
+        containerHeight: '100px',
+        multiRowSelect: true,
+        contextMenuItems: [{
+            'text': '',
+            'iconTemplate': '',
+            'action': function(selectedRows){}
+        }]
     });
 
 ## Options
@@ -37,13 +43,15 @@ Datagrid supports following options:
 | containerId | string | '' | id attribute of the table container. Don't append '#'. the plugin appends it automatically |
 | containerHeight | string | '50vh' | defines the scrollable height of table. Accepts all types of style types like px, vh, %, calc(100% - 10px) |
 | containerWidth | string | '100vw' | defines the scrollable width of table. Accepts all types of style types like px, vh, %, calc(100% - 10px) |
+| multiRowSelect | boolean | false | Allows the multi row selection |
+| contextMenuItems | array | [] | Allows user to create highly customizable context menu. The context menu is available only if `multiRowSelect` is enabled. Any function in context menu will receive the currently seleted rows as their arguments. |
 
 
 ## Methods
 
 The syntax for calling the dataGrid methods is:
     $('#example').dataGrid('method-name');
-Datagrid plugin provides two methods.
+Datagrid plugin provides four methods.
 
 ### Refresh
 
@@ -54,6 +62,14 @@ The dataGrid will automatically remove the row from the fixed section when the o
 ### Delete
 
 Datagrid provides users to reset the entire styles which were added when binding the plugin to table. In order to do this, call destroy method like `$('#example').dataGrid('destroy')`
+
+### Reload Headers
+
+Datagrid provides an option to just reload the headers when a new column got added. In order to avail this, just add a new column to your table and call `$('#example').dataGrid('reloadHeaders')`. This avoids the burden of reloading the entire grid which proves a most costly thing when the original table has a lot of rows and fixed columns.
+
+### Scroll To Bottom
+
+Datagrid provides a method to scroll to the last row. This adds the flexibility to scroll to bottom whenever a new row is added. This can be done by calling "scrollToBottom" method of DataGrid like `$('#example').dataGrid('scrollToBottom')`
 
 ## Case Studies
 
