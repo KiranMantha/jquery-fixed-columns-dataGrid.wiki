@@ -26,9 +26,13 @@ in the script block, initialize the plugin like below
         multiRowSelect: true,
         sortableRows: true,
         contextMenuItems: [{
-            'text': '',
-            'iconTemplate': '',
-            'action': function(selectedRows){}
+            'text': 'Copy',
+            'iconTemplate': '<i class="fa fa-clone"></i>',
+            'action': function(selectedRows) { //your custom code }
+        }, {
+            'text': 'Paste',
+            'iconTemplate': '<i class="fa fa-clipboard"></i>',
+            'action': function(selectedRows) { //your custom code }
         }]
     });
 
@@ -90,13 +94,16 @@ Datagrid adds a new functionality to drag and drop rows for rearranging. The plu
    * If there are any rows in the original table, add the row to the original table and call 
       `$('#example').dataGrid('refresh')` method.
 
-2. When the grid width is dynamic with horizontal scroll, first calculate the actual table width as:`$(your-actual-
+2. In order to add new column, add the `th` tag to your original table and add the respective cells to the original table 
+   body call `$('#example').dataGrid('reloadHeaders')` method. This will be highly useful when fixed header is used.
+
+3. When the grid width is dynamic with horizontal scroll, first calculate the actual table width as:`$(your-actual-
    table).css({'width': in-px, 'max-width': in-px})` and destroy the datagrid and rebind the datagrid.
 
-3. In order to renumber the order of rows after drag and dropping of rows, use the `'stop.dg.row.drop'` event emitter of 
+4. In order to renumber the order of rows after drag and dropping of rows, use the `'stop.dg.row.drop'` event emitter of 
    the plugin.
 
-4. When the 'data' of a particular row is changed. trigger 'dataChange' event on that row so that the dataGrid will update 
+5. When the 'data' of a particular row is changed. trigger 'dataChange' event on that row so that the dataGrid will update 
    the data of the fixed row associated with the original row. Example:
 
         $('#example > tbody tr').each(function(i, row) {
