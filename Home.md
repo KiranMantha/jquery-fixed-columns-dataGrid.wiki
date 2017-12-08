@@ -24,6 +24,7 @@ in the script block, initialize the plugin like below
         containerId: 'tablecontainer',
         containerHeight: '100px',
         multiRowSelect: true,
+        sortableRows: true,
         contextMenuItems: [{
             'text': '',
             'iconTemplate': '',
@@ -44,6 +45,7 @@ Datagrid supports following options:
 | containerHeight | string | '50vh' | defines the scrollable height of table. Accepts all types of style types like px, vh, %, calc(100% - 10px) |
 | containerWidth | string | '100vw' | defines the scrollable width of table. Accepts all types of style types like px, vh, %, calc(100% - 10px) |
 | multiRowSelect | boolean | false | Allows the multi row selection |
+| sortableRows | boolean | false | Allows the reordering of table rows through drag and drop. Requires jqueryUI to use this feature. If jqueryui is not loaded, the plugin will throw console error about the dependency. |
 | contextMenuItems | array | [] | Allows user to create highly customizable context menu. The context menu is available only if `multiRowSelect` is enabled. Any function in context menu will receive the currently seleted rows as their arguments. |
 
 
@@ -59,7 +61,7 @@ Datagrid plugin simply adds the styles to the table and table container. Hence, 
 
 The dataGrid will automatically remove the row from the fixed section when the original table row is removed. Hence no need to call `$('#example').dataGrid('refresh')` method.
 
-### Delete
+### Destroy
 
 Datagrid provides users to reset the entire styles which were added when binding the plugin to table. In order to do this, call destroy method like `$('#example').dataGrid('destroy')`
 
@@ -71,6 +73,16 @@ Datagrid provides an option to just reload the headers when a new column got add
 
 Datagrid provides a method to scroll to the last row. This adds the flexibility to scroll to bottom whenever a new row is added. This can be done by calling "scrollToBottom" method of DataGrid like `$('#example').dataGrid('scrollToBottom')`
 
+## Events
+
+### 'stop.dg.row.drop'
+
+Datagrid adds a new functionality to drag and drop rows for rearranging. The plugin emits a event to notify that a row is dropped which helps to execute custom functionality. 
+
+    $('#example').on('stop.dg.row.drop', function(event) { 
+        //your custom code after dropping the row 
+    });
+
 ## Case Studies
 
 1. In order to add new row when fixed columns are used, 
@@ -79,4 +91,19 @@ Datagrid provides a method to scroll to the last row. This adds the flexibility 
       `$('#example').dataGrid('refresh')` method.
 
 2. When the grid width is dynamic with horizontal scroll, first calculate the actual table width as:`$(your-actual-
-   table).css({'width': in-px, 'max-width': in-px})` and destroy the datagrid and rebind the datagrid
+   table).css({'width': in-px, 'max-width': in-px})` and destroy the datagrid and rebind the datagrid.
+
+3. In order to renumber the order of rows after drag and dropping of rows, use the `'stop.dg.row.drop'` event emitter of 
+   the plugin.
+
+4. When the 'data' of a particular row is changed. trigger 'dataChange' event on that row so that the dataGrid will update 
+   the data of the fixed row associated with the original row. Example:
+
+        $('#example > tbody tr').each(function(i, row) {
+            var rowData = $(row).data();
+            //update the row data
+            rowData['your-variable'] = 'updated-value';
+
+            //set the updated data to the row and trigger 'dataChange' event
+            $(row).data(rowData).trigger('dataChange');  // --> this will update the frozen row data too.
+        });
