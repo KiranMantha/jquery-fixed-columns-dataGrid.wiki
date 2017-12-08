@@ -95,7 +95,8 @@ Datagrid adds a new functionality to drag and drop rows for rearranging. The plu
       `$('#example').dataGrid('refresh')` method.
 
 2. In order to add new column, add the `th` tag to your original table and add the respective cells to the original table 
-   body call `$('#example').dataGrid('reloadHeaders')` method. This will be highly useful when fixed header is used.
+   body and call `$('#example').dataGrid('reloadHeaders')` method. This will be highly useful when fixed header is used. 
+   This will eliminate the necessity of rebinding the grid.
 
 3. When the grid width is dynamic with horizontal scroll, first calculate the actual table width as:`$(your-actual-
    table).css({'width': in-px, 'max-width': in-px})` and destroy the datagrid and rebind the datagrid.
