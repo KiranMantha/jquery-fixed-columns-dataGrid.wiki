@@ -48,7 +48,7 @@ Datagrid supports following options:
 | containerId | string | '' | id attribute of the table container. Don't append '#'. the plugin appends it automatically |
 | containerHeight | string | '50vh' | defines the scrollable height of table. Accepts all types of style types like px, vh, %, calc(100% - 10px) |
 | containerWidth | string | '100vw' | defines the scrollable width of table. Accepts all types of style types like px, vh, %, calc(100% - 10px) |
-| multiRowSelect | boolean | false | Allows the multi row selection |
+| multiRowSelect | boolean | false | Allows the multi row selection [Hold 'Shift' key and click on rows for multiselect] |
 | sortableRows | boolean | false | Allows the reordering of table rows through drag and drop. Requires jqueryUI to use this feature. If jqueryui is not loaded, the plugin will throw console error about the dependency. |
 | contextMenuItems | array | [] | Allows user to create highly customizable context menu. The context menu is available only if `multiRowSelect` is enabled. Any function in context menu will receive the currently seleted rows as their arguments. |
 
